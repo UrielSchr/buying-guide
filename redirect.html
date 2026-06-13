@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Redirecting...</title>
+</head>
+<body>
+    <script>
+        window.addEventListener('DOMContentLoaded', () => {
+            const urlParams = new URLSearchParams(window.location.search);
+            const targetUrl = urlParams.get('url');
+
+            if (targetUrl) {
+                // מזהה אם המשתמש בתוך טלגרם ומאלץ פתיחה בדפדפן החיצוני
+                const isTelegram = /Telegram/i.test(navigator.userAgent);
+                if (isTelegram) {
+                    window.location.href = targetUrl;
+                    setTimeout(() => { window.location.replace(targetUrl); }, 300);
+                } else {
+                    window.location.replace(targetUrl);
+                }
+            }
+        });
+    </script>
+</body>
+</html>

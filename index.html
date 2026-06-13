@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Official Buying Guide</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg-color: #0d0d0d;
+            --card-bg: rgba(25, 25, 25, 0.6);
+            --accent-gold: #dfb76c;
+            --accent-gold-hover: #f3d498;
+            --text-main: #f5f5f7;
+            --text-muted: #8e8e93;
+            --danger-glow: rgba(239, 68, 68, 0.15);
+            --warning-glow: rgba(245, 158, 11, 0.15);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            padding: 20px 15px;
+            overflow-x: hidden;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 550px;
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+
+        /* --- Welcome / Selection Screen --- */
+        #selection-screen {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            min-height: 80vh;
+            gap: 30px;
+            animation: fadeIn 0.8s ease-in-out;
+        }
+
+        .device-selector-container {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            width: 100%;
+            max-width: 350px;
+        }
+
+        .btn-selector {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            padding: 18px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: #fff;
+            border-radius: 16px;
+            font-size: 1.1rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .btn-selector:hover {
+            border-color: var(--accent-gold);
+            background: rgba(223, 183, 108, 0.05);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.4);
+        }
+
+        /* --- Main Guide Content (Hidden by default) --- */
+        #guide-content {
+            display: none;
+            animation: fadeIn 0.5s ease-in-out;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 30px 10px 10px 10px;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            padding: 5px 14px;
+            background: rgba(223, 183, 108, 0.1);
+            border: 1px solid var(--accent-gold);
+            color: var(--accent-gold);
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            margin-bottom: 15px;
+        }
+
+        .hero h1 {
+            font-size: 2.1rem;
+            font-weight: 800;
+            line-height: 1.2;
+            background: linear-gradient(135deg, #fff 40%, var(--accent-gold));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 10px;
+        }
+
+        .hero p {
+            color: var(--text-muted);
+            font-size: 1rem;
+            font-weight: 300;
+        }
+
+        .steps-container {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+            margin-top: 20px;
+        }
+
+        .step-card {
+            background: var(--card-bg);
+            border: 1px solid rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 25px;
+            position: relative;
+        }
+
+        .step-number {
+            position: absolute;
+            top: -15px;
+            left: 25px;
+            background: linear-gradient(135deg, var(--accent-gold), #b38f44);
+            color: #000;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 1rem;
+            box-shadow: 0 4px 12px rgba(223, 183, 108, 0.2);
+        }
+
+        .step-card h3 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: #fff;
+            margin-top: 5px;
+        }
+
+        .step-card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        .image-placeholder {
+            width: 100%;
+            height: 240px;
+            background: rgba(255, 255, 255, 0.01);
+            border: 2px dashed rgba(255, 255, 255, 0.08);
+            border-radius: 14px;
+            margin-top: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: rgba(255, 255, 255, 0.25);
+            font-size: 0.85rem;
+            text-align: center;
+            padding: 10px;
+        }
+
+        .image-placeholder img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* --- Dynamic Guide Sections --- */
+        .guide-section {
+            display: none;
+        }
+
+        /* --- Safety Rules (Alerts) --- */
+        .alerts-wrapper {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-top: 10px;
+        }
+
+        .alert-box {
+            border-radius: 20px;
+            padding: 20px;
+            display: flex;
+            gap: 15px;
+            align-items: flex-start;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.02);
+        }
+
+        .alert-box.warning {
+            background: rgba(245, 158, 11, 0.04);
+            box-shadow: inset 0 0 20px var(--warning-glow);
+        }
+
+        .alert-box.danger {
+            background: rgba(239, 68, 68, 0.04);
+            box-shadow: inset 0 0 20px var(--danger-glow);
+        }
+
+        .alert-icon { font-size: 1.4rem; }
+        .alert-box.warning h4 { color: #f59e0b; }
+        .alert-box.danger h4 { color: #ef4444; }
+
+        .alert-content h4 {
+            font-size: 1.05rem;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .alert-content p {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            line-height: 1.5;
+        }
+
+        /* --- Footer Button --- */
+        .cta-section {
+            text-align: center;
+            padding: 15px 0;
+            margin-top: 10px;
+        }
+
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(135deg, var(--accent-gold), #b38f44);
+            color: #0a0a0a;
+            text-decoration: none;
+            border-radius: 16px;
+            font-weight: 600;
+            font-size: 1.05rem;
+            box-shadow: 0 4px 20px rgba(223, 183, 108, 0.15);
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary:hover {
+            background: linear-gradient(135deg, var(--accent-gold-hover), var(--accent-gold));
+            box-shadow: 0 6px 25px rgba(223, 183, 108, 0.3);
+            transform: translateY(-1px);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+
+        <div id="selection-screen">
+            <div class="hero">
+                <span class="hero-badge">WELCOME</span>
+                <h1>How Are You Browsing Today?</h1>
+                <p>Select your device to get the most accurate step-by-step shopping guide</p>
+            </div>
+            
+            <div class="device-selector-container">
+                <button class="btn-selector" onclick="showGuide('mobile')">
+                    <span>📱</span> Mobile / Smartphone
+                </button>
+                <button class="btn-selector" onclick="showGuide('desktop')">
+                    <span>💻</span> Desktop / Laptop
+                </button>
+            </div>
+        </div>
+
+        <div id="guide-content">
+            
+            <header class="hero">
+                <span class="hero-badge" id="device-badge">MOBILE GUIDE</span>
+                <h1>Easy Buying Guide</h1>
+                <p>Follow these 2 simple steps to secure your order correctly</p>
+            </header>
+
+            <main class="steps-container">
+
+                <section class="step-card">
+                    <div class="step-number">1</div>
+                    <h3>Find the Product Code</h3>
+                    <p>Browse the image album of the item you like in our channel. <b>Look closely for a code or number written directly on the photo</b> (e.g., A1, Color 03, etc.). This code represents your specific color/model choice.</p>
+                    
+                    <div id="img-step1-mobile" class="guide-section image-placeholder">
+                        <span>[ Screenshot: Product code location on Mobile ]</span>
+                    </div>
+                    <div id="img-step1-desktop" class="guide-section image-placeholder">
+                        <span>[ Screenshot: Product code location on Desktop ]</span>
+                    </div>
+                </section>
+
+                <section class="step-card">
+                    <div class="step-number">2</div>
+                    <h3>Match & Order on the Store</h3>
+                    <p>Click the purchase link under the Telegram post to open the store page. In the product options, <b>select the square/grid item that matches the exact code you found on the photo</b>. Choose your size, and complete your checkout!</p>
+                    
+                    <div id="img-step2-mobile" class="guide-section image-placeholder">
+                        <span>[ Screenshot: Code grid selection on Mobile Store ]</span>
+                    </div>
+                    <div id="img-step2-desktop" class="guide-section image-placeholder">
+                        <span>[ Screenshot: Code grid selection on Desktop Store ]</span>
+                    </div>
+                </section>
+
+                <div class="alerts-wrapper">
+                    <div class="alert-box warning">
+                        <div class="alert-icon">⚠️</div>
+                        <div class="alert-content">
+                            <h4>Different Images on the Store?</h4>
+                            <p>To protect links from being taken down, sellers often use masked images or plain color blocks on their store page. Do not worry about the store layout—order strictly based on your matched code!</p>
+                        </div>
+                    </div>
+
+                    <div class="alert-box danger">
+                        <div class="alert-icon">🛑</div>
+                        <div class="alert-content">
+                            <h4>Golden Rule: No Brand Messaging & No Photos!</h4>
+                            <p>Never message the seller about brand names, and <b>absolutely never upload photos of the items in the store reviews (feedback)</b>. Doing so will immediately shut down the store and delete the links for everyone.</p>
+                        </div>
+                    </div>
+                </div>
+
+            </main>
+
+            <footer class="cta-section">
+                <a href="https://t.me/your_channel" class="btn-primary">
+                    <span>🛍️ Got it, Back to Channel</span>
+                </a>
+            </footer>
+
+        </div>
+
+    </div>
+
+<script>
+        // פונקציה שמפעילה את המדריך (מהפרק הקודם)
+        function showGuide(device) {
+            document.getElementById('selection-screen').style.display = 'none';
+            const badge = document.getElementById('device-badge');
+            badge.innerText = device === 'mobile' ? 'MOBILE GUIDE' : 'DESKTOP GUIDE';
+            document.getElementById('guide-content').style.display = 'block';
+
+            const elements = document.getElementsByClassName('guide-section');
+            for (let i = 0; i < elements.length; i++) {
+                elements[i].style.display = elements[i].id.includes(device) ? 'flex' : 'none';
+            }
+            window.scrollTo(0, 0);
+        }
+
+        // --- 🚀 קוד המעקף האוטומטי לחסימת טלגרם ---
+        window.addEventListener('DOMContentLoaded', () => {
+            // חילוץ קישור היעד של פליילינק מתוך כתובת האתר
+            const urlParams = new URLSearchParams(window.location.search);
+            const targetUrl = urlParams.get('target');
+
+            if (targetUrl) {
+                // בדיקה האם הגולש נמצא כרגע בתוך הדפדפן הפנימי של טלגרם
+                const isTelegram = /Telegram/i.test(navigator.userAgent);
+
+                if (isTelegram) {
+                    // טריק שמאלץ את אנדרואיד ו-iOS לשבור את הדפדפן הפנימי ולפתוח דפדפן חיצוני
+                    const ftpUrl = targetUrl.replace(/^https?:\/\//, 'ftp://');
+                    
+                    // מנסה לפתוח כדפדפן חיצוני, ואם לא הולך - מבצע הפניה חלקה רגילה
+                    window.location.href = targetUrl;
+                    setTimeout(() => {
+                        window.location.replace(targetUrl);
+                    }, 300);
+                } else {
+                    // אם המשתמש כבר בדפדפן רגיל (כרום/ספארי) - מעבירים אותו מיד לפליילינק
+                    window.location.replace(targetUrl);
+                }
+            }
+        });
+    </script>
+</body>
+</html>
