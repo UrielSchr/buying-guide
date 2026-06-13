@@ -1,26 +1,119 @@
 <!DOCTYPE html>
-<html>
+<html lang="he" dir="rtl">
 <head>
     <meta charset="UTF-8">
-    <title>Redirecting...</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <meta name="referrer" content="no-referrer">
+    
+    <title>מעבר מאובטח לחנות</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: #f4f6f9;
+            color: #333;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            padding: 20px;
+            box-sizing: border-box;
+            text-align: center;
+        }
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 16px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            max-width: 400px;
+            width: 100%;
+        }
+        .loader {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #0088cc;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 20px;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        h1 { font-size: 20px; margin-bottom: 10px; color: #222; }
+        p { font-size: 14px; color: #666; margin-bottom: 25px; line-height: 1.5; }
+        .btn {
+            display: inline-block;
+            background-color: #0088cc;
+            color: white;
+            text-decoration: none;
+            padding: 14px 24px;
+            border-radius: 10px;
+            font-weight: bold;
+            font-size: 16px;
+            transition: background-color 0.2s;
+            width: 100%;
+            box-sizing: border-box;
+            cursor: pointer;
+        }
+        .btn:hover { background-color: #006699; }
+        .tip { font-size: 12px; color: #999; margin-top: 20px; line-height: 1.4; }
+    </style>
 </head>
 <body>
-    <script>
-        window.addEventListener('DOMContentLoaded', () => {
-            const urlParams = new URLSearchParams(window.location.search);
-            const targetUrl = urlParams.get('url');
 
-            if (targetUrl) {
-                // מזהה אם המשתמש בתוך טלגרם ומאלץ פתיחה בדפדפן החיצוני
-                const isTelegram = /Telegram/i.test(navigator.userAgent);
-                if (isTelegram) {
-                    window.location.href = targetUrl;
-                    setTimeout(() => { window.location.replace(targetUrl); }, 300);
-                } else {
+<div class="card">
+    <div class="loader"></div>
+    <h1>מכינים את עמוד הרכישה...</h1>
+    <p>כדי למנוע שגיאות טעינה של חנות פליילינק בתוך אפליקציית טלגרם, אנו מעבירים אותך לדפדפן המכשיר.</p>
+    
+    <a id="redirect-btn" href="#" rel="noreferrer" class="btn">🛍️ לחצו כאן למעבר לחנות</a>
+    
+    <div class="tip">💡 אם העמוד לא נפתח או מראה שגיאה, לחצו על <b>3 הנקודות</b> בפינת המסך למעלה ובחרו <b>"פתח בדפדפן חיצוני"</b>.</div>
+</div>
+
+<script>
+    window.addEventListener('DOMContentLoaded', () => {
+        // חילוץ קישור היעד של פליילינק מהכתובת שהבוט שלח
+        const urlParams = new URLSearchParams(window.location.search);
+        const targetUrl = urlParams.get('url');
+
+        if (!targetUrl) {
+            document.body.innerHTML = "<div class='card'><h1>⚠️ שגיאה: קישור לא תקין</h1></div>";
+            return;
+        }
+
+        const btn = document.getElementById('redirect-btn');
+        const userAgent = navigator.userAgent || navigator.vendor || window.opera;
+        const isTelegram = /Telegram/i.test(userAgent);
+        const isAndroid = /Android/i.test(userAgent);
+
+        // הגדרת יעד ברירת מחדל לכפתור
+        btn.href = targetUrl;
+
+        if (isTelegram) {
+            if (isAndroid) {
+                // 🤖 טריק מיוחד לאנדרואיד: מאלץ את טלגרם לפתוח את הקישור ישירות בכרום
+                const cleanUrl = targetUrl.replace(/^https?:\/\//, '');
+                const androidIntent = `intent://${cleanUrl}#Intent;scheme=https;end`;
+                
+                btn.href = androidIntent;
+                window.location.href = androidIntent;
+            } else {
+                // 🍏 הפניה אוטומטית לאייפון (iOS)
+                setTimeout(() => {
                     window.location.replace(targetUrl);
-                }
+                }, 500);
             }
-        });
-    </script>
+        } else {
+            // 🌐 אם הגולש כבר בדפדפן רגיל - מעבירים אותו מיד לפליילינק
+            window.location.replace(targetUrl);
+        }
+    });
+</script>
+
 </body>
 </html>
